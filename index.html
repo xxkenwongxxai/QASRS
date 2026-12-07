@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港 QASRS 保安考試濃縮雞精攻略</title>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#131c31',
+              900: '#0f172a',
+              950: '#080d1a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    mark.search-hl {
+      background-color: #f59e0b;
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-amber-400 selection:text-navy-950">
+
+  <!-- Sticky Top Navigation & Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-2">
+      <!-- Top Row: Title + Theme Toggle -->
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-lg font-bold border border-amber-500/30">🛡️</span>
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+              QASRS 保安考試濃縮雞精
+            </h1>
+          </div>
+          <!-- Exam Info Badges -->
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] sm:text-xs font-semibold">
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">📝 50條MC</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">⏱️ 60分鐘</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">🎯 62分合格（中31題）</span>
+          </div>
+        </div>
+        <!-- Dark/Light Mode Button -->
+        <button id="themeToggle" type="button" aria-label="切換深淺色模式"
+          class="shrink-0 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 transition active:scale-95">
+          <span id="themeIcon" class="text-base leading-none">☀️</span>
+        </button>
+      </div>
+
+      <!-- Search Bar + Progress Bar -->
+      <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+        <!-- Search Input -->
+        <div class="relative sm:col-span-7">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
+          <input id="searchInput" type="text" placeholder="秒搜雞精：滅火筒、101、記事簿、乙類、鎖車、塗改液..."
+            class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold p-1">✕</button>
+        </div>
+        <!-- Study Progress -->
+        <div class="sm:col-span-5 flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800/70 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80">
+          <div class="flex-1">
+            <div class="flex justify-between text-[11px] font-bold mb-1">
+              <span class="text-slate-600 dark:text-slate-300">溫習進度</span>
+              <span id="progressText" class="text-amber-600 dark:text-amber-400">0% (0/24)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-amber-500 to-red-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Main Tabs -->
+      <nav class="mt-2.5 grid grid-cols-4 gap-1.5" role="tablist">
+        <button data-tab="study" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-bold text-center transition border">
+          🔥 必考雞精
+        </button>
+        <button data-tab="tables" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-bold text-center transition border">
+          ⚡ 速記表
+        </button>
+        <button data-tab="quiz" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-bold text-center transition border">
+          📝 模擬測驗
+        </button>
+        <button data-tab="checklist" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-bold text-center transition border">
+          ✅ 考前清單
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-5 py-4 pb-16">
+
+    <!-- ==================== TAB 1: 必考雞精 ==================== -->
+    <section id="tab-study" class="tab-panel space-y-4">
+      <!-- Category Filter Pills + Star Toggle -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered by JS -->
+        </div>
+        <label class="inline-flex items-center gap-2 shrink-0 cursor-pointer select-none bg-red-500/10 dark:bg-red-500/15 border border-red-500/30 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+          <input id="starOnlyToggle" type="checkbox" class="w-4 h-4 accent-red-500 rounded cursor-pointer" />
+          <span class="text-xs font-bold text-red-600 dark:text-red-400">⭐ 只看必考紅星重點</span>
+        </label>
+      </div>
+
+      <!-- Quick Expand/Collapse Controls -->
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span id="studyCountLabel">顯示全部知識點</span>
+        <div class="flex gap-2">
+          <button id="expandAllBtn" type="button" class="hover:text-amber-600 dark:hover:text-amber-400 font-semibold">全部展開</button>
+          <span>|</span>
+          <button id="collapseAllBtn" type="button" class="hover:text-amber-600 dark:hover:text-amber-400 font-semibold">全部摺疊</button>
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="studyCardsContainer" class="space-y-3"></div>
+
+      <!-- No Search Results State -->
+      <div id="noResultsBox" class="hidden text-center py-12 px-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+        <div class="text-4xl mb-2">🧐</div>
+        <p class="font-bold text-slate-700 dark:text-slate-200">搵唔到相關雞精內容</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">試下搜尋「滅火筒」、「101」、「記事簿」、「乙類」、「鎖車」或「塗改液」</p>
+        <button id="resetFilterBtn" type="button" class="mt-3 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-xs transition">重設搜尋及篩選</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 速記對照表 ==================== -->
+    <section id="tab-tables" class="tab-panel hidden space-y-6">
+      <!-- Table 1: 滅火筒顏色標籤 × 火警分類 -->
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-navy-850">
+          <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+            🧯 滅火筒顏色標籤 × 火警分類速查表
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">考試極高頻！記實「水同泡唔救得電，水唔救得油」</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[540px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                <th class="p-3 font-bold">種類及顏色標籤</th>
+                <th class="p-3 font-bold">固體火<br><span class="text-[10px] font-normal text-slate-500">(木/紙/布)</span></th>
+                <th class="p-3 font-bold">液體火<br><span class="text-[10px] font-normal text-slate-500">(油/天拿水)</span></th>
+                <th class="p-3 font-bold">電器火<br><span class="text-[10px] font-normal text-slate-500">(帶電設備)</span></th>
+                <th class="p-3 font-bold">必背注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="p-3 font-bold whitespace-nowrap">
+                  <span class="inline-block w-3 h-3 rounded-full bg-red-600 mr-1.5 align-middle ring-2 ring-red-300"></span>水劑 (紅)
+                </td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-red-600 dark:text-red-400 font-bold">❌ 嚴禁</td>
+                <td class="p-3 text-red-600 dark:text-red-400 font-bold">❌ 嚴禁</td>
+                <td class="p-3 text-slate-600 dark:text-slate-300">電火會觸電；油火會爆濺擴散</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="p-3 font-bold whitespace-nowrap">
+                  <span class="inline-block w-3 h-3 rounded-full bg-amber-100 border border-slate-400 mr-1.5 align-middle"></span>泡劑 (奶白)
+                </td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-red-600 dark:text-red-400 font-bold">❌ 嚴禁</td>
+                <td class="p-3 text-slate-600 dark:text-slate-300">含水分，嚴禁用於帶電火警</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="p-3 font-bold whitespace-nowrap">
+                  <span class="inline-block w-3 h-3 rounded-full bg-sky-400 mr-1.5 align-middle ring-2 ring-sky-200"></span>乾粉 (淺藍)
+                </td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-slate-600 dark:text-slate-300">萬能型，但粉末會整壞精密儀器</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="p-3 font-bold whitespace-nowrap">
+                  <span class="inline-block w-3 h-3 rounded-full bg-slate-900 dark:bg-black border border-slate-500 mr-1.5 align-middle"></span>二氧化碳 CO₂ (黑)
+                </td>
+                <td class="p-3 text-amber-600 dark:text-amber-400 font-bold">⚠️ 不建議</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 適用</td>
+                <td class="p-3 text-slate-600 dark:text-slate-300">切勿握噴嘴(防凍傷)；固體深層火易復燃</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="p-3 font-bold whitespace-nowrap">
+                  <span class="inline-block w-3 h-3 rounded-full bg-yellow-400 mr-1.5 align-middle ring-2 ring-yellow-200"></span>濕化學/滅火氈 (黃)
+                </td>
+                <td class="p-3 text-slate-400">—</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">✅ 油鍋火</td>
+                <td class="p-3 text-red-600 dark:text-red-400 font-bold">❌ 嚴禁(濕化學)</td>
+                <td class="p-3 text-slate-600 dark:text-slate-300">專救廚房食油火(F類)，滅火氈靠窒息</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: 保安人員許可證分類 -->
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-navy-850">
+          <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+            🪪 保安人員許可證（甲、乙、丙、丁類）對照表
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">所有許可證有效期均為 5 年；乙類涵蓋甲類，出路最闊</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[520px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                <th class="p-3 font-bold">類別</th>
+                <th class="p-3 font-bold">適用工作範圍</th>
+                <th class="p-3 font-bold">年齡限制</th>
+                <th class="p-3 font-bold">體檢規則 & 有效期</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="p-3 font-black text-slate-800 dark:text-slate-100">甲類 (Cat A)</td>
+                <td class="p-3">單幢式私人住宅大廈（唔使帶槍）</td>
+                <td class="p-3 font-semibold">18歲起，<span class="text-emerald-600 dark:text-emerald-400">無上限</span></td>
+                <td class="p-3">年滿 <strong class="text-amber-600 dark:text-amber-400">65歲</strong> 起每 <strong class="text-amber-600 dark:text-amber-400">2年</strong> 交醫生紙｜有效5年</td>
+              </tr>
+              <tr class="bg-amber-500/5">
+                <td class="p-3 font-black text-amber-600 dark:text-amber-400">乙類 (Cat B) ⭐</td>
+                <td class="p-3">一般處所：屋苑、商場、商廈、工廈（包埋甲類）</td>
+                <td class="p-3 font-semibold">18歲 － <strong class="text-red-500">70歲</strong></td>
+                <td class="p-3">年滿 <strong class="text-amber-600 dark:text-amber-400">65歲</strong> 起每 <strong class="text-amber-600 dark:text-amber-400">2年</strong> 交醫生紙｜有效5年</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-slate-800 dark:text-slate-100">丙類 (Cat C)</td>
+                <td class="p-3">武裝護衞（需配槍，如解款員）</td>
+                <td class="p-3 font-semibold">18歲 － <strong class="text-red-500">55歲</strong></td>
+                <td class="p-3">須通過嚴格體格及槍械考核｜有效5年</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-slate-800 dark:text-slate-100">丁類 (Cat D)</td>
+                <td class="p-3">安裝、保養及修理保安系統（如CCTV/警鐘）</td>
+                <td class="p-3 font-semibold">18歲起，無上限</td>
+                <td class="p-3">須具相關技術培訓/資歷｜有效5年</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 3: 必考法例章號 & 關鍵數字秒背牆 -->
+      <div class="space-y-4">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-3">⚖️ 必考法例章號秒背牆</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 460 章</span> — 《保安及護衞服務條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">規管保安牌照、當值須隨身帶證、證書1年內申請</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-red-600 dark:text-red-400">第 221 章 第101條</span> — 《刑事訴訟程序條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">市民拘捕權：只限「可逮捕罪行」(監禁>12個月)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 201 章 第9條</span> — 《防止賄賂條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">未經僱主(主事人)許可，嚴禁收受利是/利益</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 486 章</span> — 《個人資料（私隱）條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">訪客登記只收必要資料、不可亂影印身份證/洩CCTV</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 371 章</span> — 《吸煙（公眾衞生）條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">室內公用地方禁煙；保安員無權發罰款告票</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 400 章</span> — 《噪音管制條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">住宅23-07；裝修19-07；冷氣/麻雀/寵物全日規管</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 374 章</span> — 《道路交通條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">私家路鎖車/拖車須獲授權、有合法警告牌及發收據</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <span class="font-black text-amber-600 dark:text-amber-400">第 509 章</span> — 《職業安全及健康條例》<br>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">僱主提供安全環境；僱員照顧自己及他人安全</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-3">🔢 關鍵數字秒背牆</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+              <div class="text-lg font-black text-amber-600 dark:text-amber-400">1 年</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">QASRS 證書申請保安牌有效期</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+              <div class="text-lg font-black text-amber-600 dark:text-amber-400">2 年</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">65歲以上甲/乙類遞交體檢周期</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+              <div class="text-lg font-black text-amber-600 dark:text-amber-400">5 年</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">保安人員許可證（保安牌）有效期</div>
+            </div>
+            <div class="p-3 rounded-xl bg-red-500/10 border border-red-500/25">
+              <div class="text-lg font-black text-red-600 dark:text-red-400">12 個月</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">可逮捕罪行(監禁>12月)／滅火筒年檢</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-lg font-black text-slate-800 dark:text-white">65 歲</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">甲/乙類須開始定期提交醫生紙</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-lg font-black text-slate-800 dark:text-white">70 歲</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">乙類保安牌年齡上限（丙類55歲）</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <div class="text-lg font-black text-emerald-600 dark:text-emerald-400">62 分</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">考試合格線（50題答對31題）</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-lg font-black text-slate-800 dark:text-white">23:00-07:00</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">住宅一般噪音法定管制時段</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-lg font-black text-slate-800 dark:text-white">19:00-07:00</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">建築/裝修噪音法定管制時段</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 模擬測驗 ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-4">
+      <!-- Quiz Setup / Mode Selector -->
+      <div id="quizIntro" class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-lg font-black text-slate-900 dark:text-white">📝 QASRS 高頻 20 題模擬測驗</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">精選 6 大類別最常考陷阱題，合格線為 62%（20題需答對 13 題）</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="startPracticeBtn" type="button"
+            class="p-4 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border-2 border-amber-500/40 text-left transition active:scale-[0.99]">
+            <div class="text-base font-black text-amber-600 dark:text-amber-400">📖 逐題練習模式</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">每揀完一題即刻對答案＋睇詳細解析，啱晒邊溫邊記！</p>
+          </button>
+          <button id="startExamBtn" type="button"
+            class="p-4 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border-2 border-red-500/40 text-left transition active:scale-[0.99]">
+            <div class="text-base font-black text-red-600 dark:text-red-400">⏱️ 計時模擬考模式</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">限時 24 分鐘模擬實戰，交卷後出總分、合格判定及各類強弱項！</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Container -->
+      <div id="quizActive" class="hidden space-y-4">
+        <!-- Quiz Top Bar -->
+        <div class="flex items-center justify-between gap-2 bg-white dark:bg-navy-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">逐題練習</span>
+            <span id="quizProgressLabel" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">第 1 / 20 題</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quizTimer" class="hidden px-2.5 py-1 rounded-lg text-xs font-black bg-red-500/15 text-red-600 dark:text-red-400 tabular-nums">⏱️ 24:00</span>
+            <button id="quitQuizBtn" type="button" class="text-xs font-bold text-slate-500 hover:text-red-500 px-2 py-1">結束</button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="qCategoryTag" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">類別</span>
+          </div>
+          <h3 id="qText" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">題目載入中...</h3>
+          <div id="qOptions" class="space-y-2.5"></div>
+
+          <!-- Explanation Box (Practice Mode) -->
+          <div id="qExplanation" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border-l-4 border-amber-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+
+          <!-- Navigation Buttons -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button id="prevQBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 transition">← 上一題</button>
+            <div class="flex gap-2">
+              <button id="nextQBtn" type="button" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-navy-950 transition">下一題 →</button>
+              <button id="submitQuizBtn" type="button" class="hidden px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white transition">交卷睇成績 ✓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result Screen -->
+      <div id="quizResult" class="hidden space-y-4">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 text-center shadow-sm">
+          <div id="resultBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-black mb-2">合格</div>
+          <div id="resultScore" class="text-4xl font-black text-slate-900 dark:text-white">0 / 20</div>
+          <p id="resultPercent" class="text-sm font-bold text-slate-500 dark:text-slate-400 mt-1">得分：0%（合格線 62%）</p>
+
+          <div class="flex flex-wrap justify-center gap-2.5 mt-5">
+            <button id="retryWrongBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-xs sm:text-sm transition">🔁 只重做錯題</button>
+            <button id="shuffleRestartBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-xs sm:text-sm transition">🔀 隨機洗牌再測</button>
+            <button id="backToQuizMenuBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm transition">返回模式選擇</button>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white mb-3">📊 各類別強弱項統計</h3>
+          <div id="categoryStats" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Wrong Questions Review -->
+        <div id="wrongReviewSection" class="hidden bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <h3 class="text-sm sm:text-base font-black text-red-600 dark:text-red-400 mb-3">❌ 錯題解析重溫</h3>
+          <div id="wrongReviewList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 考前清單 & 領牌路線圖 ==================== -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-5">
+      <!-- Pre-Exam Checklist -->
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">✅ 考前必做 Checklist</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">勾選後自動儲存，出發前再核對一次</p>
+          </div>
+          <span id="checklistProgress" class="text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">0/6</span>
+        </div>
+        <div id="checklistContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 3-Step Licensing Roadmap -->
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-1">🗺️ 考完拎保安牌 3 步懶人包</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">考合格拎到 QASRS 證書後，跟住以下步驟申請保安人員許可證：</p>
+
+        <div class="space-y-3 relative before:absolute before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-700">
+          <!-- Step 1 -->
+          <div class="relative pl-10">
+            <div class="absolute left-1.5 top-1 w-5 h-5 rounded-full bg-amber-500 text-navy-950 font-black text-xs flex items-center justify-center ring-4 ring-white dark:ring-navy-900">1</div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <div class="font-black text-sm text-slate-900 dark:text-white">取得 QASRS 證書（1年內有效）</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">留意證書上嘅發證日期，必須於發證日起計 <strong>1 年內</strong> 用作申請保安牌，過期作廢！</p>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="relative pl-10">
+            <div class="absolute left-1.5 top-1 w-5 h-5 rounded-full bg-amber-500 text-navy-950 font-black text-xs flex items-center justify-center ring-4 ring-white dark:ring-navy-900">2</div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <div class="font-black text-sm text-slate-900 dark:text-white">用「智方便」網上向警務處牌照課申請</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                上香港警務處網上牌照系統，上傳身份證、QASRS證書及證件近照。<br>
+                💡 <strong>貼士：</strong>記得揀 <strong class="text-amber-600 dark:text-amber-400">「乙類」(Category B)</strong> 牌（包埋甲類，屋苑商場商廈都做得）。牌費約 <strong>HK$160</strong>，審批約 <strong>10–14 個工作天</strong>。
+              </p>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="relative pl-10">
+            <div class="absolute left-1.5 top-1 w-5 h-5 rounded-full bg-emerald-500 text-white font-black text-xs flex items-center justify-center ring-4 ring-white dark:ring-navy-900">3</div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+              <div class="font-black text-sm text-slate-900 dark:text-white">繳費及領證（有效期 5 年）</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">收到獲批通知後網上繳費，可揀<strong>直接郵寄到屋企</strong>或親身去灣仔警察總部牌照課領證。當值記得隨身帶證！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA: 6 Categories covering all 17 QASRS Units (24 Knowledge Cards)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', name: '全部', badge: '' },
+      { id: 'crime', name: '1. 拘捕與武力', badge: '⭐極高頻・約8題' },
+      { id: 'fire', name: '2. 防火與滅火', badge: '⭐極高頻・約8題' },
+      { id: 'emergency', name: '3. 緊急事故', badge: '⭐高頻・約6題' },
+      { id: 'law', name: '4. 法例與牌照', badge: '⭐必考法例' },
+      { id: 'daily', name: '5. 日常與私隱', badge: '⭐常考實務' },
+      { id: 'env', name: '6. 管制與記事簿', badge: '⭐必拿送分題' },
+    ];
+
+    const STUDY_DATA = [
+      // 1. 防止罪案、拘捕與武力
+      {
+        id: 'c1', cat: 'crime', star: true,
+        title: '市民拘捕權（第221章 第101條）',
+        tags: ['101條', '可逮捕罪行', '12個月'],
+        points: [
+          '保安員屬於<strong>普通市民</strong>，並無額外警權。',
+          '根據《刑事訴訟程序條例》第221章第101條，僅可針對<strong>「可逮捕罪行」</strong>（最高刑罰監禁<strong>超過 12 個月</strong>）進行拘捕。',
+          '拘捕時必須清楚表明拘捕原因，並<strong>盡快交予警方</strong>，嚴禁私自審問或扣留。'
+        ]
+      },
+      {
+        id: 'c2', cat: 'crime', star: true,
+        title: '搜身與搜袋界線（必考陷阱！）',
+        tags: ['無權搜身', '自願同意', '同性別'],
+        points: [
+          '保安員<strong>【無權】強行搜身或搜袋</strong>！',
+          '必須獲得對方<strong>「自願同意」</strong>方可檢查，並須遵從<strong>同性別原則</strong>，盡量在第三者或 CCTV 鏡頭下進行。',
+          '如對方拒絕搜查，保安員不可強行阻攔或動手，只能報警處理。'
+        ]
+      },
+      {
+        id: 'c3', cat: 'crime', star: true,
+        title: '合理武力原則',
+        tags: ['最低限度', '合乎比例'],
+        points: [
+          '只可在自衛、保護他人免受傷害或制止罪案時，使用<strong>「最低限度且合乎比例」</strong>嘅武力。',
+          '一旦疑犯已經<strong>停止反抗、被制服或已經逃走</strong>，嚴禁繼續使用任何武力。'
+        ]
+      },
+      {
+        id: 'c4', cat: 'crime', star: false,
+        title: '防止罪案與保護現場',
+        tags: ['人身安全', '保護證物'],
+        points: [
+          '發現罪案時以<strong>人身安全為先</strong>，切勿破壞現場環境或觸碰證物。',
+          '細心記下疑犯特徵（身高、衣著、口音、逃走方向、車牌等），交予到場警方跟進。'
+        ]
+      },
+
+      // 2. 防火安全及火警應變
+      {
+        id: 'f1', cat: 'fire', star: true,
+        title: '燃燒三角形與滅火原理',
+        tags: ['燃料', '熱源', '氧氣'],
+        points: [
+          '燃燒三要素：<strong>燃料、熱源、氧氣</strong>（缺一不可）。',
+          '三大滅火原理：<strong>隔離法</strong>（移走燃料）、<strong>冷卻法</strong>（降溫，如用水）、<strong>窒息法</strong>（隔絕氧氣，如用泡、CO₂、滅火氈）。'
+        ]
+      },
+      {
+        id: 'f2', cat: 'fire', star: true,
+        title: '滅火筒操作口訣：PASS',
+        tags: ['PASS', '上風位', '火源底部'],
+        points: [
+          '<strong>P (Pull)</strong>：拔出保險針。',
+          '<strong>A (Aim)</strong>：噴嘴對準<strong>火源底部</strong>。',
+          '<strong>S (Squeeze)</strong>：按壓把手噴射。',
+          '<strong>S (Sweep)</strong>：左右掃射火源。',
+          '操作時須站在<strong>上風位</strong>、背向安全出口並保持安全距離。'
+        ]
+      },
+      {
+        id: 'f3', cat: 'fire', star: true,
+        title: '滅火筒禁忌必背（超高頻！）',
+        tags: ['滅火筒', '電器火', '油火', 'CO2'],
+        points: [
+          '<strong>水劑（紅）及泡劑（奶白標）</strong>：嚴禁用於<strong>電器火警</strong>（會導電觸電）。',
+          '<strong>水劑（紅）</strong>：嚴禁用於<strong>油火／液體火</strong>（會令火勢爆濺擴散）。',
+          '<strong>二氧化碳 CO₂（黑標）</strong>：使用時切勿握緊噴嘴（防低溫凍傷），且不適合一般固體深層火（易復燃）。'
+        ]
+      },
+      {
+        id: 'f4', cat: 'fire', star: true,
+        title: '火警應變標準步驟',
+        tags: ['打碎玻璃掣', '999', '勿搭𨋢'],
+        points: [
+          '保持冷靜 → <strong>打碎火警鐘玻璃掣</strong>啟動警鐘 → 致電 <strong>999</strong> 報警 → 通知上級／控制室。',
+          '協助疏散人群：<strong>切勿乘搭升降機</strong>，應走走火樓梯；遇濃煙應<strong>低身匍匐</strong>前進。',
+          '只在自身安全及曾受訓練嘅情況下，嘗試撲救初起細火。'
+        ]
+      },
+      {
+        id: 'f5', cat: 'fire', star: true,
+        title: '日常防火巡查重點',
+        tags: ['防煙門常關', '綠色範圍', '12個月'],
+        points: [
+          '<strong>防煙門必須【常關】</strong>（嚴禁用木楔、石頭或雜物頂住）。',
+          '走火通道及出口必須保持暢通無阻，切勿堆積雜物。',
+          '滅火筒壓力錶指針須處於<strong>【綠色範圍】</strong>，並須每 <strong>12 個月</strong>由註冊消防承辦商檢查一次。'
+        ]
+      },
+
+      // 3. 處理緊急事故
+      {
+        id: 'e1', cat: 'emergency', star: true,
+        title: '困𨋢處理程序',
+        tags: ['困𨋢', '切勿撬門'],
+        points: [
+          '透過對講機安撫被困者情緒、確認被困人數及所在樓層。',
+          '立即通知管理處及<strong>註冊升降機承辦商</strong>派員到場救援；如有人不適、受傷或孕婦/長者驚慌，即時致電 999。',
+          '<strong>【絕對不可】</strong>自行強行撬開𨋢門，以免發生墮𨋢槽意外。'
+        ]
+      },
+      {
+        id: 'e2', cat: 'emergency', star: true,
+        title: '可疑物品／炸彈恐嚇（「三不原則」必考）',
+        tags: ['三不原則', '勿用對講機', '炸彈'],
+        points: [
+          '<strong>三不原則</strong>：切勿觸摸、切勿移動、<strong>切勿在附近使用對講機或手提電話</strong>（避免無線電波引爆炸彈）。',
+          '立即封鎖現場、協助疏散附近人群，並到安全距離外報警處理。'
+        ]
+      },
+      {
+        id: 'e3', cat: 'emergency', star: false,
+        title: '爆水管／停電／水浸處理',
+        tags: ['總水掣', '總電掣', '防觸電'],
+        points: [
+          '先評估環境安全（特別留意積水防觸電），在安全情況下關掉<strong>總水掣／總電掣</strong>。',
+          '圍封受影響範圍並放置警示牌防途人滑倒，即時通知工程部及上級跟進。'
+        ]
+      },
+      {
+        id: 'e4', cat: 'emergency', star: false,
+        title: '傷者／突發疾病處理',
+        tags: ['勿亂移動傷者', '999'],
+        points: [
+          '確保環境安全 → 檢查傷者清醒程度及呼吸 → 致電 999（清晰報上地址、人數、傷勢）。',
+          '未受專業急救訓練<strong>切勿胡亂移動傷者</strong>（尤其懷疑高處墮下或跌傷頸椎／脊椎）。'
+        ]
+      },
+
+      // 4. 法律責任、牌照與操守
+      {
+        id: 'l1', cat: 'law', star: true,
+        title: '《保安及護衞服務條例》（第460章）',
+        tags: ['第460章', '隨身攜帶', '5年', '1年內'],
+        points: [
+          '從事有酬保安工作必須持有有效「保安人員許可證」。',
+          '當值時必須<strong>【隨身攜帶】</strong>許可證，遇警務人員要求查閱時必須出示。',
+          '許可證有效期為 <strong>5 年</strong>；QASRS 證書須於發證日起計<strong>【1 年內】</strong>用作申請牌照。'
+        ]
+      },
+      {
+        id: 'l2', cat: 'law', star: true,
+        title: '牌照分類、年齡上限與 65 歲體檢',
+        tags: ['乙類', '70歲', '65歲', '2年'],
+        points: [
+          '<strong>甲類</strong>：單幢式私宅（無年齡上限）；<strong>乙類</strong>：屋苑/商場/商廈（18–<strong>70歲</strong>）；<strong>丙類</strong>：武裝押運（18–<strong>55歲</strong>）；<strong>丁類</strong>：保安系統安裝維修。',
+          '甲／乙類持證人年滿<strong>【65 歲】</strong>起，必須每<strong>【2 年】</strong>遞交註冊醫生簽發嘅體格證明書。'
+        ]
+      },
+      {
+        id: 'l3', cat: 'law', star: true,
+        title: '《防止賄賂條例》（第201章 第9條）',
+        tags: ['第201章', '僱主許可', '利是'],
+        points: [
+          '未經<strong>【僱主（主事人）許可】</strong>，嚴禁索取或接受任何利益（包括利是、禮物、折扣、貸款、免費餐飲等）。',
+          '違者行賄與受賄雙方均屬刑事罪行。'
+        ]
+      },
+      {
+        id: 'l4', cat: 'law', star: false,
+        title: '《職業安全及健康條例》（第509章）',
+        tags: ['第509章', '職安健'],
+        points: [
+          '僱主有法定責任提供安全工作環境、設備及足夠訓練。',
+          '僱員亦有責任照顧自己及他人安全、正確使用個人防護裝備及即時匯報潛在危險。'
+        ]
+      },
+
+      // 5. 日常運作、私隱與裝備
+      {
+        id: 'd1', cat: 'daily', star: true,
+        title: '訪客登記與《個人資料（私隱）條例》（第486章）',
+        tags: ['第486章', '身份證', '遮蓋登記冊'],
+        points: [
+          '只可收集必要且適度嘅資料（如姓名、探訪單位、進出時間、身份證首 4 位字元）。',
+          '一般情況下<strong>不可隨便影印訪客身份證</strong>；訪客登記冊須妥善遮蓋防他人偷窺，期滿後按指引妥善銷毀。'
+        ]
+      },
+      {
+        id: 'd2', cat: 'daily', star: false,
+        title: '巡邏要點',
+        tags: ['不規則路線', '五官觀察'],
+        points: [
+          '採取<strong>【不規則】時間及路線</strong>巡邏，避免被不法分子掌握規律。',
+          '運用五官觀察（眼看、耳聽、鼻聞），按規定使用巡邏打鐘系統，重點檢查後樓梯、天台、門鎖及消防設施。'
+        ]
+      },
+      {
+        id: 'd3', cat: 'daily', star: true,
+        title: '鑰匙管理（必考代號題）',
+        tags: ['鑰匙', '內部代號', '不可寫門牌'],
+        points: [
+          '所有鑰匙須存放於上鎖鑰匙箱，借還必須登記（簽名、日期、時間、用途）。',
+          '鑰匙牌<strong>【不可】寫明具體單位門牌或房號</strong>，應改以<strong>內部代號</strong>標示（防遺失後被盜用）；一旦遺失須即時報告上級。'
+        ]
+      },
+      {
+        id: 'd4', cat: 'daily', star: false,
+        title: '對講機與監察系統（CCTV / 警鐘）',
+        tags: ['對講機', '1秒', 'CCTV'],
+        points: [
+          '使用對講機時，按下通話掣<strong>停頓約 1 秒</strong>才說話，簡潔準確，說完加上「完畢 (Over)」。',
+          'CCTV 錄影受私隱條例規管，嚴禁私自用手機翻拍、複製或外洩。'
+        ]
+      },
+
+      // 6. 環境管制、客訴與記事簿
+      {
+        id: 'v1', cat: 'env', star: true,
+        title: '記事簿（Pocket Book）必考寫法！',
+        tags: ['記事簿', '單橫線', '簡簽', '塗改液'],
+        points: [
+          '按時間順序以<strong>不可擦拭筆（藍／黑原子筆）</strong>書寫，只記錄客觀事實。',
+          '如寫錯字，必須用<strong>【單橫線劃去】</strong>錯字，於旁邊寫上正確字眼並<strong>【簽簡簽 (Initial)】</strong>。',
+          '<strong>嚴禁使用塗改液、塗改帶、擦膠、撕頁或留大段空白！</strong>'
+        ]
+      },
+      {
+        id: 'v2', cat: 'env', star: false,
+        title: '事故報告 5W1H 原則',
+        tags: ['5W1H', '客觀事實'],
+        points: [
+          '<strong>5W1H</strong>：何人 (Who)、何事 (What)、何時 (When)、何地 (Where)、為何 (Why)、如何 (How)。',
+          '只寫親身目睹之客觀事實，切忌加入個人主觀猜測或評論。'
+        ]
+      },
+      {
+        id: 'v3', cat: 'env', star: true,
+        title: '禁煙規定（第371章）與噪音管制（第400章）',
+        tags: ['第371章', '無權發告票', '第400章', '23:00-07:00', '19:00-07:00'],
+        points: [
+          '<strong>禁煙（第371章）</strong>：室內公用地方禁煙。保安員<strong>【無權】發出定額罰款告票</strong>，只可禮貌勸喻熄煙或離開，並向控煙酒辦舉報。',
+          '<strong>噪音（第400章）</strong>：住宅一般噪音管制為<strong>【23:00 至翌晨 07:00】</strong>及公眾假期全日；建築／裝修噪音為<strong>【19:00 至翌晨 07:00】</strong>及公眾假期全日；冷氣機、音響、麻雀、寵物等於<strong>【任何時間】</strong>造成滋擾均受規管。'
+        ]
+      },
+      {
+        id: 'v4', cat: 'env', star: false,
+        title: '私家路交通管制（第374章）與顧客投訴',
+        tags: ['鎖車', '第374章', '投訴'],
+        points: [
+          '<strong>鎖車／拖車（第374章）</strong>：須由獲授權人員按法例程序執行，現場須展示清晰合法警告牌；收取規定費用後須即時發收據及安排解鎖。',
+          '<strong>處理投訴</strong>：保持冷靜微笑、專心聆聽不打斷、不與客爭執、記錄重點，在權限內處理或即時轉交上級跟進。'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 20 High-Frequency HK QASRS Mock Exam Questions
+    // =========================================================================
+    const QUIZ_BANK = [
+      {
+        id: 1, cat: '1. 拘捕與武力',
+        q: '根據《刑事訴訟程序條例》（第221章）第101條，保安員行使「市民拘捕權」時，只可針對以下哪類罪行？',
+        options: [
+          '任何輕微違例事項（例如亂拋垃圾）',
+          '「可逮捕罪行」（最高刑罰監禁超過 12 個月）',
+          '所有違反大廈公契的行為',
+          '只有警務人員在場授權才可拘捕'
+        ],
+        ans: 1,
+        exp: '第221章第101條規定，市民（包括保安員）只可就「可逮捕罪行」（即最高刑罰可判監禁超過12個月的罪行）行使拘捕權，並須盡快交予警方。'
+      },
+      {
+        id: 2, cat: '1. 拘捕與武力',
+        q: '商場保安員懷疑一名顧客偷竊，要求檢查其背囊但遭對方拒絕。保安員應如何處理？',
+        options: [
+          '強行奪過背囊打開檢查',
+          '立即搜查其全身衣物',
+          '不可強行搜袋，應報警由警方到場處理',
+          '將對方鎖在保安室直至其同意搜袋'
+        ],
+        ans: 2,
+        exp: '保安員【無權】強行搜身或搜袋，必須獲對方自願同意方可檢查；如對方拒絕，只能報警處理。'
+      },
+      {
+        id: 3, cat: '1. 拘捕與武力',
+        q: '關於保安員使用武力的原則，以下哪項說法是正確的？',
+        options: [
+          '為免疑犯逃走，即使對方已投降仍可繼續制服',
+          '只可在自衛、保護他人或制止罪案時使用最低限度且合乎比例的武力',
+          '保安員可隨身攜帶警棍作防身用途',
+          '發現有人在禁煙區吸煙不聽勸喻，可使用武力拉走對方'
+        ],
+        ans: 1,
+        exp: '使用武力必須符合「最低限度且合乎比例」原則，一旦對方停止反抗、被制服或已逃走，嚴禁繼續使用武力。'
+      },
+      {
+        id: 4, cat: '2. 防火與滅火',
+        q: '電腦機房發生帶電電器火警，以下哪兩種滅火筒【嚴禁】使用？',
+        options: [
+          '乾粉（淺藍）及二氧化碳（黑）',
+          '水劑（紅）及泡劑（奶白）',
+          '二氧化碳（黑）及滅火氈',
+          '乾粉（淺藍）及泡劑（奶白）'
+        ],
+        ans: 1,
+        exp: '水劑（紅）同泡劑（奶白）都含有水分會導電，嚴禁用於帶電電器火警，否則會導致觸電危險！'
+      },
+      {
+        id: 5, cat: '2. 防火與滅火',
+        q: '使用二氧化碳（CO₂）滅火筒撲救火警時，以下哪項安全注意事項最為重要？',
+        options: [
+          '必須雙手緊握噴嘴以防反彈',
+          '切勿用手直接握緊噴嘴，以免低溫凍傷',
+          '必須先向天花板噴射再向火源噴射',
+          '最適合用來撲救大型木材深層火警'
+        ],
+        ans: 1,
+        exp: 'CO₂噴出時溫度極低，切勿直接握緊噴嘴以防凍傷；另外CO₂不適合固體深層火（易復燃）。'
+      },
+      {
+        id: 6, cat: '2. 防火與滅火',
+        q: '操作手提滅火筒的口訣「PASS」中，字母「A」代表什麼？',
+        options: [
+          'Alarm（啟動火警警鐘）',
+          'Aim（噴嘴對準火源頂部）',
+          'Aim（噴嘴對準火源底部）',
+          'Avoid（避開濃煙）'
+        ],
+        ans: 2,
+        exp: 'PASS：Pull（拉保險針）→ Aim（對準火源底部）→ Squeeze（按壓把手）→ Sweep（左右掃射）。'
+      },
+      {
+        id: 7, cat: '2. 防火與滅火',
+        q: '保安員在日常防火巡查時，發現後樓梯的防煙門被人用木楔頂住打開，應如何處理？',
+        options: [
+          '不用理會，方便住客出入及通風',
+          '立即移走木楔，確保防煙門保持【常關】並作記錄',
+          '將防煙門上鎖以防有人再開',
+          '等消防處巡查前才移走木楔'
+        ],
+        ans: 1,
+        exp: '防煙門必須保持【常關】，絕不可用木楔或雜物頂住，否則火警時濃煙會迅速湧入走火樓梯。'
+      },
+      {
+        id: 8, cat: '2. 防火與滅火',
+        q: '檢查手提滅火筒時，壓力錶的指針應處於什麼顏色範圍才算正常？',
+        options: ['紅色範圍', '黃色範圍', '綠色範圍', '白色範圍'],
+        ans: 2,
+        exp: '滅火筒壓力錶指針處於【綠色範圍】代表壓力正常，並須每 12 個月由註冊承辦商檢查一次。'
+      },
+      {
+        id: 9, cat: '3. 緊急事故',
+        q: '大廈發生困𨋢事故，保安員到場後以下哪項做法是【絕對不可】的？',
+        options: [
+          '透過對講機安撫被困者並確認人數及樓層',
+          '通知管理處及註冊升降機承辦商到場',
+          '如有人不適立即致電 999 求助',
+          '用工具自行強行撬開𨋢門救人'
+        ],
+        ans: 3,
+        exp: '保安員絕對不可自行強行撬開𨋢門，以免發生墮入𨋢槽或升降機突然移動的嚴重意外。'
+      },
+      {
+        id: 10, cat: '3. 緊急事故',
+        q: '巡邏期間在商場大堂發現一個無人認領的懷疑炸彈可疑包裹，保安員應遵守哪「三不原則」？',
+        options: [
+          '不看、不問、不報警',
+          '不觸摸、不移動、不在附近使用對講機或手提電話',
+          '不疏散、不封鎖、不通知上級',
+          '不靠近、不拍照、不關冷氣'
+        ],
+        ans: 1,
+        exp: '可疑物品三不原則：切勿觸摸、切勿移動、切勿在附近使用對講機或手提電話（防止無線電波引爆）。'
+      },
+      {
+        id: 11, cat: '3. 緊急事故',
+        q: '發現有人從高處墮下並懷疑傷及頸椎，未受過專業急救訓練的保安員應怎樣做？',
+        options: [
+          '立即將傷者扶起坐到一旁休息',
+          '立即替傷者進行心外壓',
+          '確保環境安全、致電 999，切勿胡亂移動傷者',
+          '給傷者喝溫水定驚'
+        ],
+        ans: 2,
+        exp: '懷疑脊椎／頸椎受傷時，未受訓人員切勿胡亂移動傷者，以免造成二次傷害或癱瘓。'
+      },
+      {
+        id: 12, cat: '4. 法例與牌照',
+        q: '根據《保安及護衞服務條例》（第460章），QASRS 基本保安證書須於發證日起計多久內用作申請保安人員許可證？',
+        options: ['6 個月內', '1 年內', '2 年內', '5 年內'],
+        ans: 1,
+        exp: 'QASRS 證書須於發證日起計【1 年內】遞交申請保安牌，而獲批後的保安牌有效期為 5 年。'
+      },
+      {
+        id: 13, cat: '4. 法例與牌照',
+        q: '乙類（Category B）保安人員許可證的法定年齡上限是多少歲？年滿多少歲起須每 2 年遞交醫生體格證明書？',
+        options: [
+          '上限 65 歲；60 歲起交醫生紙',
+          '上限 70 歲；65 歲起交醫生紙',
+          '無年齡上限；65 歲起交醫生紙',
+          '上限 55 歲；50 歲起交醫生紙'
+        ],
+        ans: 1,
+        exp: '乙類牌年齡限制為 18–70 歲；甲／乙類年滿 65 歲起須每 2 年遞交註冊醫生體格證明書。'
+      },
+      {
+        id: 14, cat: '4. 法例與牌照',
+        q: '農曆新年期間，屋苑住客派發一封 $100 利是給當值保安員。根據《防止賄賂條例》（第201章第9條），保安員應如何處理？',
+        options: [
+          '金額少於 $500 可以直接收下',
+          '只要不幫對方做違法的事就可以收',
+          '未經僱主（主事人）許可，嚴禁接受任何利益',
+          '收下後不用通知任何人即可'
+        ],
+        ans: 2,
+        exp: '《防止賄賂條例》第9條規定，代理人（僱員）未經主事人（僱主）許可，不得索取或接受任何利益（包括利是）。'
+      },
+      {
+        id: 15, cat: '5. 日常與私隱',
+        q: '根據《個人資料（私隱）條例》（第486章），大廈座頭為訪客登記時，以下哪項做法最恰當？',
+        options: [
+          '強制影印所有訪客的香港身份證副本存檔',
+          '將登記冊完全攤開讓下一位訪客看到前面的人的資料',
+          '只收集必要且適度資料（如姓名、單位、身份證首4位字元）並遮蓋登記冊',
+          '把訪客資料永久保存不用銷毀'
+        ],
+        ans: 2,
+        exp: '須遵守保障資料原則：只收集必要適度資料、一般不可隨便影印身份證、妥善遮蓋防偷窺及期滿銷毀。'
+      },
+      {
+        id: 16, cat: '5. 日常與私隱',
+        q: '保安室保管大量大廈公共區域鑰匙，鑰匙牌上應如何標示最符合保安原則？',
+        options: [
+          '清晰寫上大廈名稱及具體房號／門牌',
+          '只使用內部代號標示，不可寫明具體門牌或房號',
+          '貼上該房間的相片方便辨認',
+          '不需要任何標示亦不需要借還登記'
+        ],
+        ans: 1,
+        exp: '鑰匙牌不可寫明具體單位門牌或房號，應以內部代號標示，防止遺失後被不法分子按址盜竊。'
+      },
+      {
+        id: 17, cat: '6. 管制與記事簿',
+        q: '保安員在記事簿（Pocket Book）寫錯字時，正確的修改方法是什麼？',
+        options: [
+          '用塗改液或塗改帶遮蓋後重寫',
+          '將寫錯的那一頁整頁撕掉重新再寫',
+          '用單橫線劃去錯字，在旁寫上正確字眼並簽簡簽（Initial）',
+          '用黑色箱頭筆將錯字完全塗黑'
+        ],
+        ans: 2,
+        exp: '記事簿可作呈堂證供，寫錯字必須用【單橫線劃去】、旁寫正確字眼並【簽簡簽】，嚴禁使用塗改液、塗改帶或撕頁！'
+      },
+      {
+        id: 18, cat: '6. 管制與記事簿',
+        q: '發現有人在商場室內禁煙區吸煙，根據《吸煙（公眾衞生）條例》（第371章），保安員有什麼權力？',
+        options: [
+          '即時發出 $1,500 定額罰款告票',
+          '強制沒收對方的香煙及打火機',
+          '無權發出告票，只可禮貌勸喻熄煙或要求離開，必要時向控煙酒辦舉報',
+          '立即行使市民拘捕權拘捕吸煙者'
+        ],
+        ans: 2,
+        exp: '保安員【無權】發出定額罰款告票，只可禮貌勸喻、要求熄煙或離開，並向控煙酒辦公室舉報。'
+      },
+      {
+        id: 19, cat: '6. 管制與記事簿',
+        q: '根據《噪音管制條例》（第400章），住宅一般噪音及建築／裝修噪音的法定管制時段分別是？',
+        options: [
+          '住宅 22:00–06:00；裝修 18:00–08:00',
+          '住宅 23:00–07:00；裝修 19:00–07:00（另加公眾假期全日）',
+          '住宅 00:00–06:00；裝修 20:00–07:00',
+          '兩者均為 21:00–07:00'
+        ],
+        ans: 1,
+        exp: '法定管制時段：住宅一般噪音為 23:00–07:00；建築／裝修噪音為 19:00–07:00（及公眾假期全日）。'
+      },
+      {
+        id: 20, cat: '6. 管制與記事簿',
+        q: '執行私家路鎖車程序（第374章）時，以下哪項是必須遵守的條件？',
+        options: [
+          '只要保安員覺得阻路即可隨時鎖車，無需警告牌',
+          '須由獲授權人員按程序執行、現場展示合法警告牌，收費後須發收據及即時解鎖',
+          '收費後可留待翌日才安排解鎖',
+          '只收現金且不可發出任何收據'
+        ],
+        ans: 1,
+        exp: '私家路鎖車須由獲授權人員執行、現場須有清晰合法警告牌，收取規定費用後須即時發收據並安排解鎖。'
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'ck1', text: '嚴守出席率：上堂及考試【絕不可遲到早退】，否則無補考亦無退款！' },
+      { id: 'ck2', text: '熟背滅火筒禁忌（水/泡唔救電、水唔救油）及操作口訣 PASS' },
+      { id: 'ck3', text: '熟背記事簿改錯法（單橫線劃去＋簽簡簽，嚴禁塗改液/撕頁）' },
+      { id: 'ck4', text: '熟背 101 條市民拘捕權（監禁>12個月）及「無權強行搜身/搜袋」' },
+      { id: 'ck5', text: '考前帶齊：香港身份證正本、藍/黑原子筆及課程筆記' },
+      { id: 'ck6', text: '完成本 App 模擬測驗並達到 80% 以上（16/20題），穩陣合格！' }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with localStorage)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      theme: 'qasrs_theme_v1',
+      read: 'qasrs_read_v1',
+      checklist: 'qasrs_checklist_v1'
+    };
+
+    let state = {
+      activeTab: 'study',
+      selectedCat: 'all',
+      starOnly: false,
+      searchQuery: '',
+      readIds: JSON.parse(localStorage.getItem(STORAGE_KEYS.read) || '[]'),
+      collapsedIds: [],
+      checklistIds: JSON.parse(localStorage.getItem(STORAGE_KEYS.checklist) || '[]'),
+    };
+
+    // Quiz State
+    let quiz = {
+      mode: 'practice', // 'practice' | 'exam'
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { qId: optionIndex }
+      timerInterval: null,
+      secondsLeft: 24 * 60,
+      wrongIds: []
+    };
+
+    // =========================================================================
+    // THEME TOGGLE
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('themeIcon').textContent = '🌙';
+      } else {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // =========================================================================
+    // TABS
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.className = 'tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-black text-center transition border bg-amber-500 text-navy-950 border-amber-500 shadow-sm';
+        } else {
+          btn.className = 'tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-bold text-center transition border bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // TAB 1: STUDY GUIDE RENDERING & SEARCH
+    // =========================================================================
+    function updateProgress() {
+      const total = STUDY_DATA.length;
+      const done = state.readIds.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressText').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(html, query) {
+      if (!query) return html;
+      const regex = new RegExp(`(${escapeRegExp(query)})(?![^<]*>)`, 'gi');
+      return html.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(c => {
+        const active = state.selectedCat === c.id;
+        return `
+          <button type="button" data-cat="${c.id}"
+            class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition border ${
+              active
+                ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-navy-950 border-slate-900 dark:border-amber-500'
+                : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400'
+            }">
+            ${c.name}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCat = btn.dataset.cat;
+          renderCategoryPills();
+          renderStudyCards();
+        });
+      });
+    }
+
+    function renderStudyCards() {
+      const q = state.searchQuery.trim();
+      const filtered = STUDY_DATA.filter(item => {
+        if (state.selectedCat !== 'all' && item.cat !== state.selectedCat) return false;
+        if (state.starOnly && !item.star) return false;
+        if (q) {
+          const hay = (item.title + ' ' + item.tags.join(' ') + ' ' + item.points.join(' ')).toLowerCase();
+          if (!hay.includes(q.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('studyCardsContainer');
+      const noRes = document.getElementById('noResultsBox');
+      document.getElementById('studyCountLabel').textContent = `顯示 ${filtered.length} / ${STUDY_DATA.length} 個知識點`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        noRes.classList.remove('hidden');
+        return;
+      }
+      noRes.classList.add('hidden');
+
+      container.innerHTML = filtered.map(item => {
+        const isRead = state.readIds.includes(item.id);
+        const isCollapsed = state.collapsedIds.includes(item.id) && !q;
+        const catObj = CATEGORIES.find(c => c.id === item.cat);
+
+        return `
+          <article class="rounded-2xl bg-white dark:bg-navy-900 border ${
+            isRead
+              ? 'border-emerald-500/40 dark:border-emerald-500/30'
+              : item.star
+                ? 'border-amber-500/40 dark:border-amber-500/30'
+                : 'border-slate-200 dark:border-slate-800'
+          } shadow-sm overflow-hidden transition">
+            <!-- Card Header -->
+            <div class="p-3.5 sm:p-4 flex items-start justify-between gap-2.5 cursor-pointer select-none card-header" data-id="${item.id}">
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    ${catObj.name} ${catObj.badge ? '· ' + catObj.badge : ''}
+                  </span>
+                  ${item.star ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400">⭐ 必考重點</span>' : ''}
+                  ${isRead ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✓ 已掌握</span>' : ''}
+                </div>
+                <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-snug">
+                  ${highlightText(item.title, q)}
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                <label class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400 cursor-pointer" onclick="event.stopPropagation()">
+                  <input type="checkbox" class="read-checkbox w-4 h-4 accent-emerald-500 rounded cursor-pointer" data-id="${item.id}" ${isRead ? 'checked' : ''} />
+                  <span class="hidden sm:inline">已讀</span>
+                </label>
+                <span class="text-slate-400 text-xs font-bold transition-transform ${isCollapsed ? '' : 'rotate-180'}">▼</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="${isCollapsed ? 'hidden' : 'block'} px-3.5 sm:px-4 pb-4 pt-0 border-t border-slate-100 dark:border-slate-800/80">
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                ${item.points.map(pt => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-amber-500 font-black mt-0.5">•</span>
+                    <span>${highlightText(pt, q)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Bind Collapse/Expand
+      container.querySelectorAll('.card-header').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          if (state.collapsedIds.includes(id)) {
+            state.collapsedIds = state.collapsedIds.filter(x => x !== id);
+          } else {
+            state.collapsedIds.push(id);
+          }
+          renderStudyCards();
+        });
+      });
+
+      // Bind Read Checkbox
+      container.querySelectorAll('.read-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.id;
+          if (cb.checked) {
+            if (!state.readIds.includes(id)) state.readIds.push(id);
+          } else {
+            state.readIds = state.readIds.filter(x => x !== id);
+          }
+          localStorage.setItem(STORAGE_KEYS.read, JSON.stringify(state.readIds));
+          updateProgress();
+          renderStudyCards();
+        });
+      });
+    }
+
+    // Search & Filter Listeners
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      if (state.searchQuery && state.activeTab !== 'study') {
+        switchTab('study');
+      }
+      renderStudyCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderStudyCards();
+      searchInput.focus();
+    });
+
+    document.getElementById('starOnlyToggle').addEventListener('change', (e) => {
+      state.starOnly = e.target.checked;
+      renderStudyCards();
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      state.collapsedIds = [];
+      renderStudyCards();
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      state.collapsedIds = STUDY_DATA.map(x => x.id);
+      renderStudyCards();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      state.selectedCat = 'all';
+      state.starOnly = false;
+      document.getElementById('starOnlyToggle').checked = false;
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryPills();
+      renderStudyCards();
+    });
+
+    // =========================================================================
+    // TAB 3: MOCK QUIZ ENGINE
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function stopTimer() {
+      if (quiz.timerInterval) {
+        clearInterval(quiz.timerInterval);
+        quiz.timerInterval = null;
+      }
+    }
+
+    function startQuiz(mode, customQuestions = null) {
+      stopTimer();
+      quiz.mode = mode;
+      quiz.questions = customQuestions ? shuffleArray(customQuestions) : shuffleArray(QUIZ_BANK);
+      quiz.currentIndex = 0;
+      quiz.userAnswers = {};
+      quiz.secondsLeft = Math.max(60, Math.round(quiz.questions.length * 72)); // 72s per Q (24 mins for 20 Qs)
+
+      document.getElementById('quizIntro').classList.add('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizActive').classList.remove('hidden');
+
+      const badge = document.getElementById('quizModeBadge');
+      const timerEl = document.getElementById('quizTimer');
+
+      if (mode === 'exam') {
+        badge.textContent = '⏱️ 計時模擬考';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-red-500/15 text-red-600 dark:text-red-400';
+        timerEl.classList.remove('hidden');
+        updateTimerDisplay();
+        quiz.timerInterval = setInterval(() => {
+          quiz.secondsLeft--;
+          updateTimerDisplay();
+          if (quiz.secondsLeft <= 0) {
+            stopTimer();
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        badge.textContent = '📖 逐題練習';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400';
+        timerEl.classList.add('hidden');
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(quiz.secondsLeft / 60);
+      const s = quiz.secondsLeft % 60;
+      document.getElementById('quizTimer').textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = quiz.questions[quiz.currentIndex];
+      const total = quiz.questions.length;
+      const chosen = quiz.userAnswers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      document.getElementById('quizProgressLabel').textContent = `第 ${quiz.currentIndex + 1} / ${total} 題`;
+      document.getElementById('qCategoryTag').textContent = q.cat;
+      document.getElementById('qText').textContent = `${quiz.currentIndex + 1}. ${q.q}`;
+
+      const optionsEl = document.getElementById('qOptions');
+      const labels = ['A', 'B', 'C', 'D'];
+
+      optionsEl.innerHTML = q.options.map((opt, idx) => {
+        let style = 'bg-slate-50 dark:bg-navy-850 border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-800 dark:text-slate-200';
+
+        if (quiz.mode === 'practice' && hasAnswered) {
+          if (idx === q.ans) {
+            style = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold';
+          } else if (idx === chosen && idx !== q.ans) {
+            style = 'bg-red-500/15 border-red-500 text-red-700 dark:text-red-300 font-bold';
+          } else {
+            style = 'bg-slate-50 dark:bg-navy-850 border-slate-200 dark:border-slate-800 opacity-60';
+          }
+        } else if (quiz.mode === 'exam' && idx === chosen) {
+          style = 'bg-amber-500/20 border-amber-500 text-amber-800 dark:text-amber-300 font-bold';
+        }
+
+        return `
+          <button type="button" data-idx="${idx}"
+            class="opt-btn w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition flex items-start gap-2.5 ${style}">
+            <span class="shrink-0 w-6 h-6 rounded-lg bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-black text-xs flex items-center justify-center">${labels[idx]}</span>
+            <span class="leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      optionsEl.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quiz.mode === 'practice' && quiz.userAnswers[q.id] !== undefined) return;
+          quiz.userAnswers[q.id] = Number(btn.dataset.idx);
+          renderCurrentQuestion();
+        });
+      });
+
+      // Explanation in practice mode
+      const expEl = document.getElementById('qExplanation');
+      if (quiz.mode === 'practice' && hasAnswered) {
+        const isCorrect = chosen === q.ans;
+        expEl.innerHTML = `<div class="font-black mb-1 ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">${isCorrect ? '✅ 答啱咗！' : '❌ 答錯咗！正確答案係 ' + labels[q.ans]}</div><div>${q.exp}</div>`;
+        expEl.classList.remove('hidden');
+      } else {
+        expEl.classList.add('hidden');
+      }
+
+      // Prev / Next / Submit buttons
+      document.getElementById('prevQBtn').disabled = quiz.currentIndex === 0;
+      const isLast = quiz.currentIndex === total - 1;
+      document.getElementById('nextQBtn').classList.toggle('hidden', isLast);
+      document.getElementById('submitQuizBtn').classList.toggle('hidden', !isLast);
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      const total = quiz.questions.length;
+      let correct = 0;
+      const catMap = {};
+      const wrongList = [];
+
+      quiz.questions.forEach(q => {
+        if (!catMap[q.cat]) catMap[q.cat] = { total: 0, correct: 0 };
+        catMap[q.cat].total++;
+        const ans = quiz.userAnswers[q.id];
+        if (ans === q.ans) {
+          correct++;
+          catMap[q.cat].correct++;
+        } else {
+          wrongList.push({ q, chosen: ans });
+        }
+      });
+
+      quiz.wrongIds = wrongList.map(w => w.q.id);
+      const pct = Math.round((correct / total) * 100);
+      const passed = pct >= 62;
+
+      document.getElementById('quizActive').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+
+      const badge = document.getElementById('resultBadge');
+      badge.textContent = passed ? '🎉 恭喜合格！穩陣過關' : '💪 未達 62% 合格線，再溫多次！';
+      badge.className = passed
+        ? 'inline-block px-4 py-1.5 rounded-full text-sm font-black mb-2 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+        : 'inline-block px-4 py-1.5 rounded-full text-sm font-black mb-2 bg-red-500/15 text-red-600 dark:text-red-400';
+
+      document.getElementById('resultScore').textContent = `${correct} / ${total}`;
+      document.getElementById('resultPercent').textContent = `得分：${pct}%（合格標準：62%）`;
+
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      retryWrongBtn.classList.toggle('hidden', wrongList.length === 0);
+      retryWrongBtn.textContent = `🔁 只重做錯題 (${wrongList.length}題)`;
+
+      // Category Stats
+      document.getElementById('categoryStats').innerHTML = Object.entries(catMap).map(([cat, st]) => {
+        const cpct = Math.round((st.correct / st.total) * 100);
+        const barColor = cpct >= 62 ? 'bg-emerald-500' : 'bg-red-500';
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-700 dark:text-slate-200">${cat}</span>
+              <span class="${cpct >= 62 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}">${st.correct}/${st.total} (${cpct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width:${cpct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Wrong Review
+      const wrongSec = document.getElementById('wrongReviewSection');
+      const labels = ['A', 'B', 'C', 'D'];
+      if (wrongList.length > 0) {
+        wrongSec.classList.remove('hidden');
+        document.getElementById('wrongReviewList').innerHTML = wrongList.map(({ q, chosen }) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border border-red-500/25 text-xs sm:text-sm space-y-1.5">
+            <div class="font-bold text-slate-900 dark:text-white">${q.q}</div>
+            <div class="text-red-600 dark:text-red-400">你的答案：${chosen !== undefined ? labels[chosen] + '. ' + q.options[chosen] : '未作答'}</div>
+            <div class="text-emerald-600 dark:text-emerald-400 font-bold">正確答案：${labels[q.ans]}. ${q.options[q.ans]}</div>
+            <div class="text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-700/70">💡 ${q.exp}</div>
+          </div>
+        `).join('');
+      } else {
+        wrongSec.classList.add('hidden');
+      }
+    }
+
+    // Quiz Event Listeners
+    document.getElementById('startPracticeBtn').addEventListener('click', () => startQuiz('practice'));
+    document.getElementById('startExamBtn').addEventListener('click', () => startQuiz('exam'));
+    document.getElementById('prevQBtn').addEventListener('click', () => {
+      if (quiz.currentIndex > 0) { quiz.currentIndex--; renderCurrentQuestion(); }
+    });
+    document.getElementById('nextQBtn').addEventListener('click', () => {
+      if (quiz.currentIndex < quiz.questions.length - 1) { quiz.currentIndex++; renderCurrentQuestion(); }
+    });
+    document.getElementById('submitQuizBtn').addEventListener('click', finishQuiz);
+    document.getElementById('quitQuizBtn').addEventListener('click', () => {
+      stopTimer();
+      document.getElementById('quizActive').classList.add('hidden');
+      document.getElementById('quizIntro').classList.remove('hidden');
+    });
+    document.getElementById('backToQuizMenuBtn').addEventListener('click', () => {
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizIntro').classList.remove('hidden');
+    });
+    document.getElementById('shuffleRestartBtn').addEventListener('click', () => startQuiz(quiz.mode));
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const wrongQs = QUIZ_BANK.filter(q => quiz.wrongIds.includes(q.id));
+      startQuiz('practice', wrongQs);
+    });
+
+    // =========================================================================
+    // TAB 4: PRE-EXAM CHECKLIST
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      document.getElementById('checklistProgress').textContent = `${state.checklistIds.length}/${CHECKLIST_ITEMS.length}`;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = state.checklistIds.includes(item.id);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+            checked
+              ? 'bg-emerald-500/10 border-emerald-500/30'
+              : 'bg-slate-50 dark:bg-navy-850 border-slate-200 dark:border-slate-700/80 hover:border-amber-400'
+          }">
+            <input type="checkbox" data-id="${item.id}" class="ck-box mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0" ${checked ? 'checked' : ''} />
+            <span class="text-xs sm:text-sm font-medium ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-200'}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.ck-box').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.id;
+          if (cb.checked) {
+            if (!state.checklistIds.includes(id)) state.checklistIds.push(id);
+          } else {
+            state.checklistIds = state.checklistIds.filter(x => x !== id);
+          }
+          localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(state.checklistIds));
+          renderChecklist();
+        });
+      });
+    }
+
+    // =========================================================================
+    // INIT APP
+    // =========================================================================
+    initTheme();
+    switchTab('study');
+    renderCategoryPills();
+    renderStudyCards();
+    updateProgress();
+    renderChecklist();
+  </script>
+</body>
+</html>
